@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>alaa-hose | عقارك فالمغرب</title>
+  <style>
+    :root {
+      --navy: #142a3a;
+      --teal: #167d78;
+      --gold: #d9ad62;
+      --cream: #f7f5ef;
+      --white: #fff;
+      --text: #26343c;
+      --muted: #68777d;
+      --shadow: 0 16px 36px #142a3a1c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f7f5efed;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #142a3a12;
+    }
+    .nav {
+      width: min(1160px, 92%);
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -.04em;
+    }
+    .logo span { color: var(--teal); }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .links a {
+      padding: 10px 13px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .links a:hover, .links a.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    main { min-height: 72vh; }
+    .page {
+      display: none;
+      width: min(1160px, 92%);
+      margin: auto;
+      padding: 46px 0 70px;
+      animation: appear .35s ease both;
+    }
+    .page.active { display: block; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 45px;
+    }
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    h1, h2, h3 { color: var(--navy); }
+    h1 {
+      max-width: 700px;
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.13;
+    }
+    .lead {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.9;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 19px;
+      background: var(--teal);
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 8px 18px #167d7833;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .btn.secondary { background: var(--navy); }
+
+    .hero-art {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+    .building {
+      width: min(330px, 80%);
+      height: 285px;
+      position: relative;
+      border: 7px solid white;
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, #ffffff17 1px, transparent 1px) 0 0 / 55px 55px,
+        linear-gradient(#ffffff17 1px, transparent 1px) 0 0 / 55px 55px,
+        linear-gradient(145deg, #398b86, #142a3a);
+      box-shadow: 25px 28px 0 var(--gold), var(--shadow);
+      transform: rotateY(-13deg) rotateX(5deg) rotateZ(-2deg);
+      transition: transform .4s;
+    }
+    .building:hover { transform: rotateY(0) rotateX(0) rotateZ(0) translateY(-7px); }
+    .building::before {
+      content: "دارك الجديدة";
+      position: absolute;
+      inset-inline: 12px;
+      bottom: 15px;
+      padding: 10px;
+      color: white;
+      font-weight: 800;
+      background: #142a3acc;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .building::after {
+      content: "✦";
+      position: absolute;
+      inset-inline-start: 20px;
+      top: 20px;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .section-title { margin: 10px 0 22px; font-size: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      overflow: hidden;
+      background: white;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-6px) rotateX(2deg); }
+    .photo {
+      min-height: 190px;
+      background-size: cover;
+      background-position: center;
+    }
+    .photo.one {
+      background-image: linear-gradient(0deg,#142a3a66,transparent),
+      url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80");
+    }
+    .photo.two {
+      background-image: linear-gradient(0deg,#142a3a66,transparent),
+      url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80");
+    }
+    .photo.three {
+      background-image: linear-gradient(0deg,#142a3a66,transparent),
+      url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80");
+    }
+    .card-body { padding: 18px; }
+    .card h3 { margin: 0 0 8px; }
+    .place, .details { color: var(--muted); font-size: .92rem; }
+    .price { margin-top: 14px; color: var(--teal); font-weight: 900; font-size: 1.1rem; }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e6f2ef;
+      color: var(--teal);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .about-box, .contact-box {
+      padding: clamp(24px, 5vw, 52px);
+      background: white;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .about-box p { max-width: 780px; color: var(--muted); line-height: 2; }
+    .contact-form { display: grid; gap: 14px; max-width: 600px; }
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce2df;
+      border-radius: 10px;
+      background: #fcfcfa;
+      font: inherit;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    footer {
+      padding: 24px 4%;
+      text-align: center;
+      background: var(--navy);
+      color: #d7e1e2;
+    }
+
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .links { gap: 2px; }
+      .links a { padding: 8px 10px; }
+      .hero { grid-template-columns: 1fr; padding-top: 14px; }
+      .hero-art { min-height: 300px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a class="logo" href="#home">alaa-<span>hose</span></a>
+      <div class="links">
+        <a href="#home" class="active">الرئيسية</a>
+        <a href="#properties">العقارات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">عقارات مختارة فالمغرب</div>
+          <h1>لقا الدار اللي كتشبه ليك</h1>
+          <p class="lead">
+            اكتشف عقارات للبيع فمدن المغرب، وخلي علينا نسهلو عليك الطريق
+            من أول بحث حتى تلقى الاختيار المناسب.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#properties">شوف العقارات</a>
+            <a class="btn secondary" href="#contact">تواصل معنا</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="تصميم ثلاثي الأبعاد لمبنى">
+          <div class="building"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="properties">
+      <div class="eyebrow">اختياراتنا</div>
+      <h2 class="section-title">عقارات للبيع</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="photo one" role="img" aria-label="صورة عقار تجريبية"></div>
+          <div class="card-body">
+            <span class="tag">شقة</span>
+            <h3>شقة عصرية ومضيئة</h3>
+            <div class="place">📍 الدار البيضاء</div>
+            <p class="details">3 غرف · 2 حمام · 120 م²</p>
+            <div class="price">1,450,000 درهم</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo two" role="img" aria-label="صورة عقار تجريبية"></div>
+          <div class="card-body">
+            <span class="tag">دار</span>
+            <h3>دار واسعة بحديقة</h3>
+            <div class="place">📍 مراكش</div>
+            <p class="details">4 غرف · 3 حمامات · 210 م²</p>
+            <div class="price">2,200,000 درهم</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo three" role="img" aria-label="صورة عقار تجريبية"></div>
+          <div class="card-body">
+            <span class="tag">فيلا</span>
+            <h3>فيلا بتصميم أنيق</h3>
+            <div class="place">📍 طنجة</div>
+            <p class="details">5 غرف · 3 حمامات · 280 م²</p>
+            <div class="price">3,100,000 درهم</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="about-box">
+        <div class="eyebrow">مرحبا بك فـ alaa-hose</div>
+        <h2 class="section-title">كنعاونوك تلقى عقارك</h2>
+        <p>
+          alaa-hose منصة عقارية كتجمع اختيارات متنوعة للبيع فالمغرب.
+          الهدف ديالنا هو نخليو البحث على العقار واضح وسهل، مع معلومات
+          مرتبة على كل عرض وطريقة مباشرة للتواصل.
+        </p>
+        <p>زيد هنا التعريف الحقيقي بالمكتب، الخبرة، والخدمات اللي كتقدم.</p>
+      </div>
+    </section>
+
+    <section class="page" id="contact">
+      <div class="contact-box">
+        <div class="eyebrow">خلينا نتواصلو</div>
+        <h2 class="section-title">سول على عقار أو عرض عقارك</h2>
+        <p class="lead">عمّر المعلومات وغادي يفتح ليك تطبيق البريد برسالتك.</p>
+        <form class="contact-form" id="contactForm">
+          <input name="name" placeholder="الاسم الكامل" required>
+          <input name="phone" placeholder="رقم الهاتف" inputmode="tel" required>
+          <textarea name="message" placeholder="شنو العقار اللي كتقلب عليه؟" required></textarea>
+          <button class="btn" type="submit">صيفط الطلب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> alaa-hose · العقار فالمغرب</footer>
+
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const navLinks = document.querySelectorAll(".links a");
+
+    function showPage() {
+      const id = location.hash.slice(1) || "home";
+      const target = document.getElementById(id);
+      const pageIds = ["home", "properties", "about", "contact"];
+      const pageId = pageIds.includes(id) ? id : "home";
+
+      pages.forEach(page => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.hash === "#" + pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const subject = encodeURIComponent("طلب تواصل من موقع alaa-hose");
+      const body = encodeURIComponent(
+        `الاسم: ${data.get("name")}\nالهاتف: ${data.get("phone")}\nالرسالة: ${data.get("message")}`
+      );
+      // بدّل هاد البريد ببريدك الحقيقي:
+      window.location.href = `mailto:contact@example.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
